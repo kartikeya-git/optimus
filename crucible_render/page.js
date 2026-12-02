@@ -83,7 +83,7 @@ export async function run(opts) {
     const col = palette[p.color] || [0.5, 0.5, 0.5];
     const dark = p.color === 'K';
     return { name: p.name, geometry: { positions, normals, indices }, matrix: IDENT,
-             material: { color: col, metallic: dark ? 0.3 : 0.05, roughness: dark ? 0.5 : 0.42, emission: 0 } };
+             material: { color: col, metallic: 0, roughness: dark ? 0.45 : 0.55, emission: p.color === 'L' ? 0.25 : 0 } };
   });
   const mid = [(lo[0] + hi[0]) / 2 * S, (hi[2] - lo[2]) / 2 * S, -(lo[1] + hi[1]) / 2 * S];
   const radius = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 * S;
@@ -92,10 +92,10 @@ export async function run(opts) {
   const renderer = new CrucibleRenderer(canvas, parts, {
     samples: 4, memoryBudgetMiB: 1024, ground: opts.ground, hdr: opts.hdr !== false,
     background: opts.background,
-    environment: { keyIntensity: 1.0, fillIntensity: 0.7, ambientIntensity: 0.8 },
+    environment: { keyIntensity: 1.5, fillIntensity: 0, ambientIntensity: 1.5, ...(opts.environment || {}) },
   });
   const fov = opts.fov;
-  const dist = (radius / Math.sin((fov * Math.PI) / 360)) * 1.02;
+  const dist = (radius / Math.sin((fov * Math.PI) / 360)) * 0.86;
   const shots = {};
   for (const v of opts.views) {
     const az = (v.az * Math.PI) / 180, el = (v.el * Math.PI) / 180;

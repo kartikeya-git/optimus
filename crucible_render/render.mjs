@@ -1,6 +1,6 @@
 // Render a scene folder (scene.json + STL, as written by vanguard_v2/cad/scene.py) with the Crucible engine.
 //   node render.mjs <scene_dir> <out_dir> [--views front,side,back,three_quarter] [--size 1200x900] [--palette ref|user]
-//                   [--only REGEX] [--skip REGEX] [--ground] [--fov 28] [--prefix NAME]
+//                   [--only REGEX] [--skip REGEX] [--ground] [--fov 28] [--prefix NAME] [--env JSON]
 // A view is a preset name or  name:azimuth:elevation  (azimuth 0 = from the front, 90 = from the robot's right/+X).
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -46,7 +46,7 @@ const page = `<!doctype html><meta charset="utf-8">
 <canvas width="${width}" height="${height}"></canvas>
 <script type="module">
   import { run } from '/page.js';
-  window.__done = run(${JSON.stringify({ width, height, views, palette: o.palette, only: o.only, skip: o.skip, ground: o.ground, fov: o.fov, hdr: o.hdr !== 'off', background: [0.075, 0.082, 0.095] })})
+  window.__done = run(${JSON.stringify({ width, height, views, palette: o.palette, only: o.only, skip: o.skip, ground: o.ground, fov: o.fov, hdr: o.hdr !== 'off', environment: o.env ? JSON.parse(o.env) : undefined, background: [0.075, 0.082, 0.095] })})
     .then((s) => { window.__shots = s; }).catch((e) => { window.__error = String(e && e.stack || e); });
 </script>`;
 
