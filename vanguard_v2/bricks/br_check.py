@@ -145,7 +145,7 @@ def trailer_assembly(tr):
                         [f"{k}_{t}" for k in ("foot", "ankle", "flare", "knee", "forearm", "shinlow", "flank")], w[8:9], d)
     wall = lambda t: [f"{k}_{t}" for k in ("foot", "ankle", "flare", "knee", "forearm", "shinlow", "flank",  # noqa: E731
                                           "pauldron", "wing", "winglet", "shin")]
-    middle = ["stilt_R", "stilt_L", "beam_R", "beam_L", "pack", "pylon_R", "pylon_L", "blade"] + \
+    middle = ["stilt_R", "stilt_L", "beam_R", "beam_L", "pack", "pylon_R", "pylon_L", "blade", "lid"] + \
         [f"wheel{i}_{t}" for i in range(3) for t in "RL"]
     final = [("side wall R pushed onto the middle", wall("R"), (1, 0, 0)),
              ("side wall L pushed onto the middle", wall("L"), (-1, 0, 0)),

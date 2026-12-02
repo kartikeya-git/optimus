@@ -221,7 +221,7 @@ class Block:
         self.body = bb.keep_big(q) if q is not None else q
 
 
-BASE_COLOUR = {"stilt": "K", "beam": "K", "blade": "G", "abdomen": "G"}
+BASE_COLOUR = {"stilt": "K", "beam": "K"}
 
 
 def build(jc, log=print):
@@ -260,7 +260,7 @@ def build(jc, log=print):
             if q is not None:
                 trimmed.append((n, c, q))
         blk = Block(name, bb.keep_big(body), np.linalg.inv(to_box), pair, trimmed)
-        blk.colour = BASE_COLOUR.get(name, "G")
+        blk.colour = BASE_COLOUR.get(name, "B")
         blocks[name] = blk
     clean_extras(blocks, robot, log)
     pins_t = join(blocks, TRAILER_JOINTS, "trailer", log)
@@ -554,7 +554,54 @@ def special_parts(blocks, pins_t, pins_a, log, model_robot):
     log(f"  ankle axle: bore has full walls {ok}")
     out["robot_sockets"] = dict(items=[], to_arm=None, pair=False, report=robot_pins(model_robot, blocks, pins_a, log))
     out["drawbar"] = dict(items=drawbar_parts(blocks, pins_t, log), to_arm=None, pair=False)
+    out["lid"] = dict(items=lid_parts(blocks, pins_t, log), to_arm=None, pair=False)
     return out
+
+
+# the strip of roof between the two shin blocks (round 6).  The shins hug the robot's legs on the armour, so in the box
+# they stop 16 mm either side of the middle and leave a 32 mm slot from the roof to the ground.  The lid closes the roof
+# part of it: one middle block, pinned sideways into both shins like the backpack is pinned to the pylons.
+LID_Y, LID_Z = (242.0, 366.0), (138.0, S.TOP)
+LID_HALF = 16.0
+
+
+def lid_parts(blocks, pins_t, log):
+    hw = LID_HALF - INSET
+    y0, y1, z0, z1 = LID_Y[0] + INSET, LID_Y[1] - INSET, LID_Z[0] + INSET, LID_Z[1] - INSET
+    body = ybox(-hw, hw, y0, y1, z0, z1, 0.8)
+    lo, hi = np.array((0.0, LID_Y[0], LID_Z[0])), np.array((LID_HALF, LID_Y[1], LID_Z[1]))
+    right = solid(body & ybox(0.0, 400, -60, 500, -20, 300))
+    left = solid(body & ybox(-400, 0.0, -60, 500, -20, 300))
+    r_body, r_extra = br_skin.decorate(right, lo, hi, "lid")
+    l_body, l_extra = br_skin.decorate(mirrored(left), lo, hi, "lidm")
+    body = solid(r_body + mirrored(l_body))
+    extras = r_extra + [(n, c, mirrored(q)) for n, c, q in l_extra]
+    shin = blocks["shin"]
+    sbox = shin.body.bounding_box()
+    found = []
+    spots = [(y, z) for y in (272.0, 336.0, 304.0, 288.0, 320.0, 256.0, 352.0) for z in (157.0, 148.0, 166.0)]
+    for y, z in spots:
+        p = np.array((LID_HALF, y, z))
+        if any(np.linalg.norm(p - q) < 24.0 for q in found):
+            continue
+        if fits(shin.body, p, np.array((1.0, 0.0, 0.0)), sbox) and fits(body, p, np.array((-1.0, 0.0, 0.0)), body.bounding_box()):
+            found.append(p)
+        if len(found) == 2:
+            break
+    entry = dict(a="lid", b="shin", axis=0, solids=[])
+    for p in found:
+        shin.cut(bb.socket_tool(p, (1.0, 0.0, 0.0)))
+        tool = bb.socket_tool(p, (-1.0, 0.0, 0.0))
+        body = body - tool - mirrored(tool)
+        pin = bb.pin_at(p, (1.0, 0.0, 0.0))
+        entry["solids"] += [(pin, p, None, None), (mirrored(pin), p, None, None)]
+        shin.extras = [(n, c, q) for n, c, q in ((n, c, solid(q - bb.socket_tool(p, (1.0, 0.0, 0.0)), 0.6))
+                                                 for n, c, q in shin.extras) if q is not None]
+        extras = [(n, c, q) for n, c, q in ((n, c, solid(q - tool - mirrored(tool), 0.6)) for n, c, q in extras) if q is not None]
+    entry["ok"] = len(found) == 2
+    pins_t.append(entry)
+    log(f"  lid: {len(found)} pin place(s) into each shin; roof strip y {LID_Y[0]:.0f}..{LID_Y[1]:.0f} closed")
+    return [("lid", "B", bb.keep_big(body))] + [(n, c, q) for n, c, q in extras]
 
 
 def axle_tool():

@@ -17,7 +17,7 @@ import scene  # noqa: E402
 # one colour per block for the "which block goes where" pictures
 MAP = {"stilt": "K", "beam": "K", "shin": "B", "flank": "A", "heel": "L", "shinlow": "W", "flare": "B", "ankle": "A",
        "foot": "W", "knee": "L", "pauldron": "A", "wing": "B", "winglet": "L", "forearm": "W", "vent": "L",
-       "abdomen": "A", "pack": "B", "pylon": "A", "blade": "W"}
+       "abdomen": "A", "pack": "B", "pylon": "A", "blade": "W", "lid": "W"}
 
 
 def items_of(d, by_block=False):
@@ -113,7 +113,7 @@ def write_scenes(model, jc, bd, out):
             "winglet": (130, 40, 60), "flank": (95, 55, 25), "shin": (55, 60, 95), "heel": (20, 135, 20),
             "stilt": (20, 0, 0), "beam": (20, 55, -5), "vent": (15, -95, 25), "abdomen": (0, -95, -10),
             "pack": (0, -10, 125), "pylon": (40, 10, 105), "blade": (0, 55, 125), "wheel0": (120, 0, -15),
-            "wheel1": (120, 15, -15), "wheel2": (120, 30, -15), "cannon": (10, -50, 175), "drawbar": (0, -150, -10)}
+            "wheel1": (120, 15, -15), "wheel2": (120, 30, -15), "cannon": (10, -50, 175), "drawbar": (0, -150, -10), "lid": (0, 0, 80)}
     for k, v in M.trailer_items(model, pins=False).items():
         base = k[:-2] if k.endswith(("_R", "_L")) else k
         mv = np.array(away.get(base, (0, 0, 0)), float)
