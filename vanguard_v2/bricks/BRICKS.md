@@ -36,3 +36,29 @@ Pins: 107 in the trailer, 68 on the robot (8 small sockets in the robot: soles, 
 * No parking stand for the trailer nose (front sits at 10 mm). Drawbar, kingpin and the two ankle axles have no armoured home.
 * The vent/chest socket is only 78 % surrounded by robot. Cannons stand more upright than the reference.
 * No test print; strength and snap-grip forces not calculated; colours not done.
+
+
+# Round 6 - colours, and the roof slot closed
+
+Previews are now made with Crucible (`crucible_render/`); see `renders/round6_block_trailer.png`.  The model was rebuilt and
+all checks re-run on `build123d` 0.13 (build about 6 min, checks about 12 min).
+
+* **Colours.** The box design now carries real colours instead of grey stand-ins: blue field (every block), white bands and
+  cap rail, red stripe / emblem / nose column / tail lights, yellow lamps, grey armour patches, dark recesses.  The same
+  colours show on the robot, so the convoy now reads as one rig with the truck.
+* **A hole in the roof, found from the renders and now closed.** The two shin blocks hug the robot's legs, so they stop 16 mm
+  either side of the middle.  Nothing covered the 32 mm strip between them (y 242 to 366), and it was open from the roof to
+  the ground.  New middle block `lid` (32 x 124 x 38) closes the roof part of it.  It carries its half of the box design,
+  is pinned sideways into both shins with the standard pin (2 pin places each side) and goes on with the side walls like the
+  backpack does.  Below the lid the slot is still open under the roof.  **The lid has no place on the armoured robot** (it is
+  a loose piece, like the drawbar and kingpin).
+* **Checks (all on the final model):** overlaps 0 in the trailer, the armoured form, armour against robot and trailer against
+  truck; loose pieces 0; every trailer and armour step goes on; the trailer swings 60 degrees each way (as far as tried);
+  largest block foot 138 mm.  Trailer 2.8 kg at 40 % fill (7.0 kg solid), 27 % on the drawbar; armoured 3.9 kg, tips back at 14 degrees.
+  Pins: 111 in the trailer, 68 on the robot.
+
+## Still open
+* The slot below the lid (floor to under-roof) and the open underside; no home for the lid.
+* Parking stand for the trailer nose; homes for drawbar, kingpin, ankle axles and lid when armoured.
+* Armoured form still boxy: straight wing slabs, the chest hidden behind the vent and hip blocks, head small.
+* Unused pin holes show on outside faces.  No test print; snap-grip forces not calculated.
