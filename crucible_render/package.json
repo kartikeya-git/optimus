@@ -1,0 +1,10 @@
+{
+  "name": "optimus-crucible-render",
+  "private": true,
+  "type": "module",
+  "description": "Preview renders of the Vanguard scenes (scene.json + STL) with the Crucible engine",
+  "scripts": { "smoke": "node smoke.mjs" },
+  "dependencies": {
+    "crucible": "npm:@codepawlhq/crucible@0.22.0"
+  }
+}
